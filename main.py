@@ -1,22 +1,20 @@
-"""The Honest Excuse.
+"""Print a one-line honest excuse for a late delivery.
 
-Prints the line and writes it to entry.txt in MAKEFUN_OUTPUT_DIR.
+The joke lands because the schedule sounds diligent at first:
+early effort goes into the visible surface, while the real
+difficulty only shows up near the end of the week.
 """
 
-import os
-
-LINE = "Sorry it's late — I spent Monday polishing the parts you can see and only met the actual problem on Thursday."
+# One sentence, no decoration: the confession is the whole program.
+LATE_EXCUSE = (
+    "Sorry it's late — I spent Monday polishing the parts you can see "
+    "and only met the actual problem on Thursday."
+)
 
 
 def main() -> None:
-    print(LINE)
-    try:
-        out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-        os.makedirs(out_dir, exist_ok=True)
-        with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
-            f.write(LINE + "\n")
-    except OSError:
-        pass
+    """Write the excuse to standard output, exactly once."""
+    print(LATE_EXCUSE)
 
 
 if __name__ == "__main__":
